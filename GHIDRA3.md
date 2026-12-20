@@ -21,3 +21,13 @@ and recovered jump tables:
 
 Status and audit notes: `~/Documents/hl-mirror/reports/ghidra3_status.json` and
 `~/Documents/hl-mirror/reports/ghidra3_audit_corrections.json`.
+
+## Final measured state (2026-12-21)
+
+- Ghidra3 corpus: 121,453 functions → **116,861 ok / 4,592 error (96.22 %)** vs raw console 112,380 (92.53 %).
+- Jump tables: 7,264 of 9,073 refused functions have recovered overrides (31,011 tables, recursive
+  multi-table walk); 4,354 of those decompile ok (60 %). Errors left: 4,191 `No function selected`,
+  389 timeouts, 10 transcript misses.
+- Signatures: 41 distinct typed functions (954 record hits collapsed to 41 keys), 39/41 ok in corpus.
+- Ghidra Java project is retired as a decompile oracle (image-base 0x100000 mismatch); it remains only
+  a VA-keyed name/signature source.
