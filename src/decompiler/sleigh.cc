@@ -16,6 +16,10 @@
 #include "sleigh.hh"
 #include "loadimage.hh"
 
+#ifdef PAGE_SIZE
+#undef PAGE_SIZE
+#endif
+
 namespace ghidra {
 
 PcodeCacher::PcodeCacher(void)

@@ -21,6 +21,14 @@
 
 #include "sleighbase.hh"
 
+#ifdef LoadImage
+#undef LoadImage
+#endif
+
+#ifdef PAGE_SIZE
+#undef PAGE_SIZE
+#endif
+
 namespace ghidra {
 
 class LoadImage;
@@ -175,6 +183,7 @@ protected:
   ParserContext *obtainContext(const Address &addr,ParserContext::parse_state state) const;
   void resolve(ParserContext &pos) const;	///< Generate a parse tree suitable for disassembly
   void resolveHandles(ParserContext &pos) const;	///< Prepare the parse tree for p-code generation
+  ContextCache *getContextCache(void) { return cache; }
 public:
   Sleigh(LoadImage *ld,ContextDatabase *c_db);		///< Constructor
   virtual ~Sleigh(void);				///< Destructor

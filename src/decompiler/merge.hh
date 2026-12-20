@@ -153,6 +153,7 @@ public:
 inline bool Merge::compareHighByBlock(const HighVariable *a,const HighVariable *b)
 
 {
+  if (!a || !b) return false;
   int4 result = a->getCover().compareTo(b->getCover());
   if ( result == 0 ) {
     Varnode *v1 = a->getInstance( 0 );

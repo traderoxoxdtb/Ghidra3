@@ -124,6 +124,8 @@ private:
   ConstructState *base_state;		///< Root node of the constructor tree
   int4 alloc;				///< Number of unallocated ConstructState nodes remaining
   int4 delayslot;			///< delayslot depth
+protected:
+  ConstructState **getBaseState(void) { return &base_state; }
 public:
   ParserContext(ContextCache *ccache,Translate *trans);	///< Constructor
   ~ParserContext(void);					///< Destructor

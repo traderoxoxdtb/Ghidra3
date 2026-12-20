@@ -1030,8 +1030,10 @@ void FlowInfo::connectBasic(void)
     op = *iter++;
     targ_op = *iter2++;
     bs = op->getParent();
-    targ_bs = targ_op->getParent();
-    bblocks.addEdge(bs,targ_bs);
+    if (targ_op != nullptr) {
+      targ_bs = targ_op->getParent();
+      bblocks.addEdge(bs,targ_bs);
+    }
   }
 }
 

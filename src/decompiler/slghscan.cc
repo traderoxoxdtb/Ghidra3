@@ -1582,7 +1582,7 @@ int4 scan_number(char *numtext,SLEIGHSTYPE *lval,int4 radix,bool signednum)
 {
   uintb val;
   try {
-    val = std::stoul(numtext,(size_t *)0,radix);
+    val = std::stoull(numtext,(size_t *)0,radix);
   }
   catch(...) {
     return BADINTEGER;
@@ -2129,7 +2129,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 61:
 YY_RULE_SETUP
-{ sleighlval.ch = sleightext[0]; return CHAR; }
+{ sleighlval.ch = sleightext[0]; return CHARVALUE; }
 	YY_BREAK
 case 62:
 YY_RULE_SETUP

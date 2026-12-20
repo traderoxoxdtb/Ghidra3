@@ -67,6 +67,9 @@ SubvariableFlow::ReplaceVarnode *SubvariableFlow::setReplacement(Varnode *vn,uin
 
 {
   ReplaceVarnode *res;
+  if (vn == nullptr) {
+    return nullptr;
+  }
   if (vn->isMark()) {		// Already seen before
     map<Varnode *,ReplaceVarnode>::iterator iter;
     iter = varmap.find(vn);

@@ -47,13 +47,11 @@
 				<register name="fp"/>
 				<varnode space="register" offset="0x1000" size="0x400"/>
 			</unaffected>
-            <pcode inject="uponentry" dynamic="true"/>  <!-- Dynamically generate p-code to map input to registers -->
+			<!-- The native decompiler cannot service Ghidra's Java-side Dalvik dynamic injects. -->
 		</prototype>
 	</default_proto>
 
-   <callotherfixup targetop="moveRangeToIV">
-    <pcode dynamic="true"/>
-   </callotherfixup>
+	<!-- Leave moveRangeToIV as an unresolved userop instead of failing on a missing dynamic inject. -->
    
 </compiler_spec>
 

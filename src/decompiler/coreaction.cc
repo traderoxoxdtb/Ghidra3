@@ -22,6 +22,10 @@
 
 namespace ghidra {
 
+RuleStringCopy::~RuleStringCopy() {}
+
+RuleStringStore::~RuleStringStore() {}
+
 /// \brief A stack equation
 struct StackEqn {
   int4 var1;			///< Variable with 1 coefficient

@@ -126,6 +126,7 @@ public:
     if (!grouplist.contains(getGroup())) return (Rule *)0;
     return new RuleStringCopy(getGroup());
   }
+  virtual ~RuleStringCopy();
   virtual void getOpList(vector<uint4> &oplist) const;
   virtual int4 applyOp(PcodeOp *op,Funcdata &data);
 };
@@ -137,6 +138,7 @@ public:
     if (!grouplist.contains(getGroup())) return (Rule *)0;
     return new RuleStringStore(getGroup());
   }
+  virtual ~RuleStringStore();
   virtual void getOpList(vector<uint4> &oplist) const;
   virtual int4 applyOp(PcodeOp *op,Funcdata &data);
 };

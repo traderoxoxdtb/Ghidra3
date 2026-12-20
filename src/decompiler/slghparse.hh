@@ -166,7 +166,7 @@ extern int sleighdebug;
     ELLIPSIS_KEY = 344,            /* ELLIPSIS_KEY  */
     GLOBALSET_KEY = 345,           /* GLOBALSET_KEY  */
     BITRANGE_KEY = 346,            /* BITRANGE_KEY  */
-    CHAR = 347,                    /* CHAR  */
+    CHARVALUE = 347,               /* CHAR  */
     INTEGER = 348,                 /* INTEGER  */
     INTB = 349,                    /* INTB  */
     STRING = 350,                  /* STRING  */

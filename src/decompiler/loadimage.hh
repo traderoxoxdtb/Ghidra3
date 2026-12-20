@@ -21,6 +21,10 @@
 
 #include "address.hh"
 
+#ifdef LoadImage
+#undef LoadImage
+#endif
+
 namespace ghidra {
 
 /// \brief Exception indicating data was not available

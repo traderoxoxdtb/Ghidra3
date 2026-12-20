@@ -139,6 +139,8 @@ Datatype *MapEntry::getSizedType(const Address &inaddr,int4 sz) const
 {
   int4 off = (int4)(inaddr.getOffset() - addr.getOffset()) + offset;
   Datatype *cur = symbol->getType();
+  if (symbol->getName().length() == 0)
+    return nullptr;
   return symbol->getScope()->getArch()->types->getExactPiece(cur, off, sz);
 }
 

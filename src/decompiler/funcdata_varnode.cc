@@ -663,6 +663,7 @@ void Funcdata::transferVarnodeProperties(Varnode *vn,Varnode *newVn,int4 lsbOffs
 bool Funcdata::fillinReadOnly(Varnode *vn)
 
 {
+/*
   if (vn->isWritten()) {	// Can't replace output with constant
     PcodeOp *defop = vn->getDef();
     if (defop->isMarker())
@@ -681,6 +682,7 @@ bool Funcdata::fillinReadOnly(Varnode *vn)
     }
     return false;		// No change was made
   }
+*/
 
   if (vn->getSize() > sizeof(uintb))
     return false;		// Constant will exceed precision
